@@ -73,7 +73,7 @@ public class HeapProblems<T extends Comparable<T>>{
     public int countOccurrences(T element) {
         int res = 0;
 		if(!isEmpty() && element != null){
-			for(int i = 0; i < index; i++){
+			for(int i = 0; i <= index; i++){
 				if(heap[i].equals(element)){
 					res++;
 				}
@@ -93,7 +93,7 @@ public class HeapProblems<T extends Comparable<T>>{
     public boolean contains(T element) {
         boolean contains = false;
 		if(!isEmpty() && element != null){
-			for(int i = 0; i < index; i++){
+			for(int i = 0; i <= index; i++){
 				if(heap[i].equals(element)){
 					contains = true;
 				}
@@ -119,7 +119,7 @@ public class HeapProblems<T extends Comparable<T>>{
     public int getLeavesCount() {
         int res = 0;
 		if(!isEmpty()){
-			for(int i = 0; i < index; i++){
+			for(int i = 0; i <= index; i++){
 				int left = left(i);
 				int right = right(i);
 
@@ -147,8 +147,15 @@ public class HeapProblems<T extends Comparable<T>>{
      * getHeight() -> 2
      */
     public int getHeight() {
-        // TODO
-        return 0;
+        int height = 0;
+        boolean encontrado = false;
+        int i = 0;
+        while(!encontrado){
+            int left = left(i);
+            if(heap[left] == null){
+                encontrado = 
+            }
+        }
     }
 
     /**
