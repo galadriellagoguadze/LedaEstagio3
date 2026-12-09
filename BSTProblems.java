@@ -23,7 +23,21 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(n).
      */
     public int countLeaves() {
-        throw new UnsupportedOperationException();
+        return countLeaves(root);
+    }
+
+    private int countLeaves(BSTNode<Integer> node){
+        int count = 0;
+
+        if(!node.isEmpty()){
+            if(node.getRight().isEmpty() && node.getLeft().isEmpty()){
+                count++;
+            }
+        }
+        count += countLeaves((BSTNode<Integer>) node.getRight());
+        count += countLeaves((BSTNode<Integer>) node.getLeft());
+
+        return count;
     }
 
     /**
@@ -96,7 +110,23 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(h).
      */
     public boolean contains(Integer element) {
-        throw new UnsupportedOperationException();
+        return contains(root, element);
+    }
+
+    private boolean contains(BSTNode<Integer> node, Integer element) {
+        boolean contains = false;
+
+        if (node != null && !node.isEmpty() && element != null) {
+            if (node.getData().equals(element)) {
+                contains = true;
+            } else if (element.compareTo(node.getData()) < 0) {
+                contains = contains((BSTNode<Integer>) node.getLeft(), element);
+            } else {
+                contains = contains((BSTNode<Integer>) node.getRight(), element);
+            }
+        }
+
+        return contains;
     }
 
     /**
@@ -162,7 +192,22 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(n).
      */
     public int countLevel(int level) {
-        throw new UnsupportedOperationException();
+        return countLevel(root, level, 0);
+    }
+
+    private int countLevel(BSTNode<Integer> node, int level, int currentLevel) {
+        int count = 0;
+
+        if (node != null && !node.isEmpty()) {
+            if (currentLevel == level) {
+                count = 1;
+            } else {
+                count += countLevel((BSTNode<Integer>) node.getLeft(), level, currentLevel + 1);
+                count += countLevel((BSTNode<Integer>) node.getRight(), level, currentLevel + 1);
+            }
+        }
+
+        return count;
     }
 
     /**
@@ -176,7 +221,24 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(n).
      */
     public boolean hasSameNumberOfNodes() {
-        throw new UnsupportedOperationException();
+        boolean res = true;
+
+        if (!root.isEmpty()) {
+            res = countNodes((BSTNode<Integer>) root.getLeft()) == countNodes((BSTNode<Integer>) root.getRight());
+        }
+
+        return res;
+    }
+
+    private int countNodes(BSTNode<Integer> node) {
+        int count = 0;
+
+        if (node != null && !node.isEmpty()) {
+            count = 1 + countNodes((BSTNode<Integer>) node.getLeft()) 
+                    + countNodes((BSTNode<Integer>) node.getRight());
+        }
+
+        return count;
     }
 
     /**
@@ -200,7 +262,23 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(n).
      */
     public int countBetween(Integer min, Integer max) {
-        throw new UnsupportedOperationException();
+        return countBetween(root, min, max);
+    }
+
+    private int countBetween(BSTNode<Integer> node, Integer min, Integer max) {
+        int count = 0;
+
+        if (node != null && !node.isEmpty()) {
+            if (node.getData().compareTo(min) > 0 && 
+                node.getData().compareTo(max) < 0) {
+                count = 1;
+            }
+
+            count += countBetween((BSTNode<Integer>)node.getLeft(), min, max);
+            count += countBetween((BSTNode<Integer>)node.getRight(), min, max);
+        }
+
+        return count;
     }
 
     /**
@@ -215,7 +293,27 @@ public class BSTProblems extends BSTImpl<Integer> {
      * Complexidade esperada: O(n).
      */
     public boolean isValidBST() {
-        throw new UnsupportedOperationException();
+        return isValidBST(root, null, null);
+    }
+
+    private boolean isValidBST(BSTNode<Integer> node, Integer min, Integer max) {
+        boolean isValid = true;
+
+        if (node != null && !node.isEmpty()) {
+            Integer value = node.getData();
+
+            if ((min != null && value.compareTo(min) <= 0) ||
+                (max != null && value.compareTo(max) >= 0)) {
+                isValid = false;
+            }
+
+            if (isValid) {
+                isValid = isValidBST((BSTNode<Integer>) node.getLeft(), min, value)
+                    && isValidBST((BSTNode<Integer>) node.getRight(), value, max);
+            }
+        }
+
+        return isValid;
     }
 
     /**
