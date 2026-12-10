@@ -334,9 +334,33 @@ public class BSTProblems extends BSTImpl<Integer> {
      *
      * Complexidade esperada: O(h).
      */
+    
     public Integer lowestCommonAncestor(Integer a, Integer b) {
-        throw new UnsupportedOperationException();
+        Integer result = null;
+
+        if (!this.search(a).isEmpty() && !this.search(b).isEmpty()) {
+            result = lowestCommonAncestor(this.root, a, b);
+        }
+
+        return result;
     }
+
+    private Integer lowestCommonAncestor(BSTNode<Integer> node, Integer a, Integer b) {
+        Integer result;
+
+        if (a < node.getData() && b < node.getData()) {
+            result = lowestCommonAncestor((BSTNode<Integer>) node.getLeft(), a, b);
+        } 
+        else if (a > node.getData() && b > node.getData()) {
+            result = lowestCommonAncestor((BSTNode<Integer>) node.getRight(), a, b);
+        } 
+        else {
+            result = node.getData();
+        }
+
+        return result;
+    }
+
 
     /**
      * Remove todos os elementos da BST que são menores
